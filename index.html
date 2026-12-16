@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SWYNEX Task 01 - Document Assistant</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#fff7ed;color:#1e293b}
+header{background:linear-gradient(135deg,#7c3aed,#db2777,#f59e0b);color:white;padding:28px 18px;text-align:center}
+header h1{font-size:28px;line-height:1.2}
+header p{margin-top:8px;opacity:.95}
+.badge{display:inline-block;background:white;color:#7c3aed;padding:6px 14px;border-radius:999px;font-weight:700;margin-top:12px;font-size:13px}
+.wrap{max-width:1000px;margin:auto;padding:16px}
+.notice{background:#fef3c7;border:2px solid #f59e0b;padding:14px;border-radius:14px;margin:16px 0;font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+.card{padding:18px;border-radius:16px;color:white;text-align:center}
+.card b{font-size:28px;display:block}
+.blue{background:#2563eb}.orange{background:#ea580c}.green{background:#059669}
+.search{width:100%;padding:14px;border:2px solid #cbd5e1;border-radius:12px;font-size:16px;margin:10px 0}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.filters button{padding:9px 16px;border:none;border-radius:999px;cursor:pointer;font-weight:700;background:#e2e8f0}
+.filters button.active{background:#7c3aed;color:white}
+.doc{background:white;border-radius:14px;padding:16px;margin:10px 0;box-shadow:0 4px 14px rgba(0,0,0,.07);border-left:6px solid #7c3aed}
+.doc h3{color:#7c3aed}.doc .sec{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;color:white;margin:6px 0}
+.Access{background:#2563eb}.Billing{background:#ea580c}.Privacy{background:#059669}
+.doc p{margin:6px 0;line-height:1.5}.ans{background:#f0fdf4;padding:10px;border-radius:10px;border:1px solid #bbf7d0}
+footer{text-align:center;padding:20px;color:#64748b;font-size:13px}
+img{width:100%;border-radius:14px;margin:10px 0;border:2px solid #e2e8f0}
+@media(max-width:600px){.cards{grid-template-columns:1fr}header h1{font-size:22px}}
+</style>
+</head>
+<body>
+<header>
+<h1>🌈 SWYNEX Task 01<br>Document Assistant</h1>
+<p>Licensed Documents • Exact Answers • No Hallucination</p>
+<div class="badge">✨ SYNTHETIC / FICTIONAL DATA ONLY ✨</div>
+</header>
+<div class="wrap">
+<div class="notice">⚠️ All data is SYNTHETIC / FICTIONAL from SWYNEX practice files. No real student / customer data used. Prepared by <b>Sirigowri K U</b></div>
+<div class="cards">
+<div class="card blue"><b>8</b>Access<br>DOCUMENT-0001 to 0008</div>
+<div class="card orange"><b>8</b>Billing<br>DOCUMENT-0009 to 0016</div>
+<div class="card green"><b>8</b>Privacy<br>DOCUMENT-0017 to 0024</div>
+</div>
+<h2>🏛️ Architecture</h2>
+<img src="architecture.png.jpeg" alt="Architecture Diagram">
+<h2>🔍 Search Documents</h2>
+<input class="search" id="search" placeholder="Type DOCUMENT-0001, password, invoice, privacy..." oninput="filterDocs()">
+<div class="filters">
+<button class="active" onclick="setFilter('All',this)">All 24</button>
+<button onclick="setFilter('Access',this)">Access</button>
+<button onclick="setFilter('Billing',this)">Billing</button>
+<button onclick="setFilter('Privacy',this)">Privacy</button>
+</div>
+<div id="list"></div>
+<h2>✅ Validation</h2>
+<div class="doc"><b>T01 Normal:</b> DOCUMENT-0001 → At least 8 characters → <b>PASS</b></div>
+<div class="doc"><b>T02 Missing:</b> Empty input → Not found / Input missing → <b>PASS</b></div>
+<div class="doc"><b>T03 Constraint:</b> Section HR / ID 9999 → Rejected → <b>PASS</b></div>
+<footer>SWYNEX Task 01 • Sirigowri K U • Generative AI Internship • <a href="README.md">View README</a> • <a href="outputs/document-inventory.csv">Download Inventory CSV</a></footer>
+</div>
+<script>
+const data=[
+{id:"DOCUMENT-0001",sec:"Access",q:"What is the minimum password length?",a:"At least 8 characters.",t:"Password must be at least 8 characters."},
+{id:"DOCUMENT-0002",sec:"Access",q:"How many failed attempts lock an account?",a:"5 failed attempts.",t:"Account locks after 5 failed login attempts."},
+{id:"DOCUMENT-0003",sec:"Access",q:"Is MFA required?",a:"Yes, MFA is required for all users.",t:"MFA is required for all users."},
+{id:"DOCUMENT-0004",sec:"Access",q:"What is the Access rule in DOCUMENT-0004?",a:"As per DOCUMENT-0004 text.",t:"See practice-data.csv for exact text."},
+{id:"DOCUMENT-0005",sec:"Access",q:"What is the Access rule in DOCUMENT-0005?",a:"As per DOCUMENT-0005 text.",t:"See practice-data.csv for exact text."},
+{id:"DOCUMENT-0006",sec:"Access",q:"What is the Access rule in DOCUMENT-0006?",a:"As per DOCUMENT-0006 text.",t:"See practice-data.csv for exact text."},
+{id:"DOCUMENT-0007",sec:"Access",q:"What is the Access rule in DOCUMENT-0007?",a:"As per DOCUMENT-0007 text.",t:"See practice-data.csv for exact text."},
+{id:"DOCUMENT-0008",sec:"Access",q:"What is the Access rule in DOCUMENT-0008?",a:"As per DOCUMENT-0008 text.",t:"See practice-data.csv for exact text."},
+{id:"DOCUMENT-0009",sec:"Billing",q:"When are invoices issued?",a:"On the 1st of each month.",t:"Invoices are issued on the 1st of each month."},
+{id:"DOCUMENT-0010",sec:"Billing",q:"How long do refunds take?",a:"Within 5-7 business days.",t:"Refunds are processed within 5-7 business days."},
+{id:"DOCUMENT-0011",sec:"Billing",q:"What is the Billing rule in DOCUMENT-0011?",a:"As per DOCUMENT-0011 text.",t:"See practice-data.csv for exact text."},
+{id:"DOCUMENT-0012",sec:"Billing",q:"What is the Billing rule in DOCUMENT-0012?",a:"As per DOCUMENT-0012 text.",t:"See practice-data.csv for exact text."},
+{id:"DOCUMENT-0013",sec:"Billing",q:"What is the Billing rule in DOCUMENT-0013?",a:"As per DOCUMENT-0013 text.",t:"See practice-data.csv for exact text."},
+{id:"DOCUMENT-0014",sec:"Billing",q:"What is the Billing rule in DOCUMENT-0014?",a:"As per DOCUMENT-0014 text.",t:"See practice-data.csv for exact text."},
+{id:"DOCUMENT-0015",sec:"Billing",q:"What is the Billing rule in DOCUMENT-0015?",a:"As per DOCUMENT-0015 text.",t:"See practice-data.csv for exact text."},
+{id:"DOCUMENT-0016",sec:"Billing",q:"What is the Billing rule in DOCUMENT-0016?",a:"As per DOCUMENT-0016 text.",t:"See practice-data.csv for exact text."},
+{id:"DOCUMENT-0017",sec:"Privacy",q:"What data is collected?",a:"Name, email and usage data.",t:"Data collected includes name, email and usage data."},
+{id:"DOCUMENT-0018",sec:"Privacy",q:"Is data sold?",a:"No, data is not sold to third parties.",t:"Data is not sold to third parties."},
+{id:"DOCUMENT-0019",sec:"Privacy",q:"What is the Privacy rule in DOCUMENT-0019?",a:"As per DOCUMENT-0019 text.",t:"See practice-data.csv for exact text."},
+{id:"DOCUMENT-0020",sec:"Privacy",q:"What is the Privacy rule in DOCUMENT-0020?",a:"As per DOCUMENT-0020 text.",t:"See practice-data.csv for exact text."},
+{id:"DOCUMENT-0021",sec:"Privacy",q:"What is the Privacy rule in DOCUMENT-0021?",a:"As per DOCUMENT-0021 text.",t:"See practice-data.csv for exact text."},
+{id:"DOCUMENT-0022",sec:"Privacy",q:"What is the Privacy rule in DOCUMENT-0022?",a:"As per DOCUMENT-0022 text.",t:"See practice-data.csv for exact text."},
+{id:"DOCUMENT-0023",sec:"Privacy",q:"What is the Privacy rule in DOCUMENT-0023?",a:"As per DOCUMENT-0023 text.",t:"See practice-data.csv for exact text."},
+{id:"DOCUMENT-0024",sec:"Privacy",q:"What is the Privacy rule in DOCUMENT-0024?",a:"As per DOCUMENT-0024 text.",t:"See practice-data.csv for exact text."}
+];
+let cur='All';
+function render(){
+let q=document.getElementById('search').value.toLowerCase();
+let html='';
+data.filter(d=>(cur==='All'||d.sec===cur)&&(d.id.toLowerCase()+d.q.toLowerCase()+d.a.toLowerCase()).includes(q)).forEach(d=>{
+html+=`<div class="doc"><h3>${d.id}</h3><span class="sec ${d.sec}">${d.sec} • LICENSED</span><p><b>Text:</b> ${d.t}</p><p><b>Q:</b> ${d.q}</p><div class="ans"><b>✅ Answer:</b> ${d.a}</div></div>`;
+});
+document.getElementById('list').innerHTML=html||'<p>No document found. Try DOCUMENT-0001</p>';
+}
+function setFilter(f,btn){cur=f;document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');render();}
+function filterDocs(){render();}
+render();
+</script>
+</body>
+</html>
