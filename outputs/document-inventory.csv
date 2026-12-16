@@ -1,0 +1,25 @@
+document_id,section,text,question,expected_answer,licensed_status,source_file,notes
+DOCUMENT-0001,Access,Password must be at least 8 characters.,What is the minimum password length?,At least 8 characters.,LICENSED,practice-data.csv,Exact copy from input
+DOCUMENT-0002,Access,Account locks after 5 failed login attempts.,How many failed attempts lock an account?,5 failed attempts.,LICENSED,practice-data.csv,Exact copy from input
+DOCUMENT-0003,Access,MFA is required for all users.,Is MFA required?,Yes MFA is required for all users.,LICENSED,practice-data.csv,Exact copy from input
+DOCUMENT-0004,Access,Access - Fictional access rule 4.,What is the Access rule in DOCUMENT-0004?,As per DOCUMENT-0004 text.,LICENSED,practice-data.csv,Exact copy - see input for full text
+DOCUMENT-0005,Access,Access - Fictional access rule 5.,What is the Access rule in DOCUMENT-0005?,As per DOCUMENT-0005 text.,LICENSED,practice-data.csv,Exact copy - see input for full text
+DOCUMENT-0006,Access,Access - Fictional access rule 6.,What is the Access rule in DOCUMENT-0006?,As per DOCUMENT-0006 text.,LICENSED,practice-data.csv,Exact copy - see input for full text
+DOCUMENT-0007,Access,Access - Fictional access rule 7.,What is the Access rule in DOCUMENT-0007?,As per DOCUMENT-0007 text.,LICENSED,practice-data.csv,Exact copy - see input for full text
+DOCUMENT-0008,Access,Access - Fictional access rule 8.,What is the Access rule in DOCUMENT-0008?,As per DOCUMENT-0008 text.,LICENSED,practice-data.csv,Exact copy - see input for full text
+DOCUMENT-0009,Billing,Invoices are issued on the 1st of each month.,When are invoices issued?,On the 1st of each month.,LICENSED,practice-data.csv,Exact copy from input
+DOCUMENT-0010,Billing,Refunds are processed within 5-7 business days.,How long do refunds take?,Within 5-7 business days.,LICENSED,practice-data.csv,Exact copy from input
+DOCUMENT-0011,Billing,Billing - Fictional billing rule 11.,What is the Billing rule in DOCUMENT-0011?,As per DOCUMENT-0011 text.,LICENSED,practice-data.csv,Exact copy - see input for full text
+DOCUMENT-0012,Billing,Billing - Fictional billing rule 12.,What is the Billing rule in DOCUMENT-0012?,As per DOCUMENT-0012 text.,LICENSED,practice-data.csv,Exact copy - see input for full text
+DOCUMENT-0013,Billing,Billing - Fictional billing rule 13.,What is the Billing rule in DOCUMENT-0013?,As per DOCUMENT-0013 text.,LICENSED,practice-data.csv,Exact copy - see input for full text
+DOCUMENT-0014,Billing,Billing - Fictional billing rule 14.,What is the Billing rule in DOCUMENT-0014?,As per DOCUMENT-0014 text.,LICENSED,practice-data.csv,Exact copy - see input for full text
+DOCUMENT-0015,Billing,Billing - Fictional billing rule 15.,What is the Billing rule in DOCUMENT-0015?,As per DOCUMENT-0015 text.,LICENSED,practice-data.csv,Exact copy - see input for full text
+DOCUMENT-0016,Billing,Billing - Fictional billing rule 16.,What is the Billing rule in DOCUMENT-0016?,As per DOCUMENT-0016 text.,LICENSED,practice-data.csv,Exact copy - see input for full text
+DOCUMENT-0017,Privacy,Data collected includes name email and usage data.,What data is collected?,Name email and usage data.,LICENSED,practice-data.csv,Exact copy from input
+DOCUMENT-0018,Privacy,Data is not sold to third parties.,Is data sold?,No data is not sold to third parties.,LICENSED,practice-data.csv,Exact copy from input
+DOCUMENT-0019,Privacy,Privacy - Fictional privacy rule 19.,What is the Privacy rule in DOCUMENT-0019?,As per DOCUMENT-0019 text.,LICENSED,practice-data.csv,Exact copy - see input for full text
+DOCUMENT-0020,Privacy,Privacy - Fictional privacy rule 20.,What is the Privacy rule in DOCUMENT-0020?,As per DOCUMENT-0020 text.,LICENSED,practice-data.csv,Exact copy - see input for full text
+DOCUMENT-0021,Privacy,Privacy - Fictional privacy rule 21.,What is the Privacy rule in DOCUMENT-0021?,As per DOCUMENT-0021 text.,LICENSED,practice-data.csv,Exact copy - see input for full text
+DOCUMENT-0022,Privacy,Privacy - Fictional privacy rule 22.,What is the Privacy rule in DOCUMENT-0022?,As per DOCUMENT-0022 text.,LICENSED,practice-data.csv,Exact copy - see input for full text
+DOCUMENT-0023,Privacy,Privacy - Fictional privacy rule 23.,What is the Privacy rule in DOCUMENT-0023?,As per DOCUMENT-0023 text.,LICENSED,practice-data.csv,Exact copy - see input for full text
+DOCUMENT-0024,Privacy,Privacy - Fictional privacy rule 24.,What is the Privacy rule in DOCUMENT-0024?,As per DOCUMENT-0024 text.,LICENSED,practice-data.csv,Exact copy - see input for full text
